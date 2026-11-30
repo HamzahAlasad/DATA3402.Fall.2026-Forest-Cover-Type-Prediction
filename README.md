@@ -1,16 +1,10 @@
-![](UTA-DataScience-Logo.png)
+# Forest Cover Type Prediction
 
-# Project Title
-
-* **One Sentence Summary** Ex: This repository holds an attempt to apply LSTMs to Stock Market using data from
-"Get Rich" Kaggle challenge (provide link). 
+This repository applies an XGBoost classifier with domain specific feature engineering to predict forest cover types from cartographic data for the [Kaggle Forest Cover Type Prediction](https://www.kaggle.com/c/forest-cover-type-prediction) challenge.
 
 ## Overview
 
-* This section could contain a short paragraph which include the following:
-  * **Definition of the tasks / challenge**  Ex: The task, as defined by the Kaggle challenge is to use a time series of 12 features, sampled daily for 1 month, to predict the next day's price of a stock.
-  * **Your approach** Ex: The approach in this repository formulates the problem as regression task, using deep recurrent neural networks as the model with the full time series of features as input. We compared the performance of 3 different network architectures.
-  * **Summary of the performance achieved** Ex: Our best model was able to predict the next day stock price within 23%, 90% of the time. At the time of writing, the best performance on Kaggle of this metric is 18%.
+
 
 ## Summary of Workdone
 
@@ -25,7 +19,7 @@ Include only the sections that are relevant an appropriate.
   * Size: How much data?
   * Instances (Train, Test, Validation Split): how many data points? Ex: 1000 patients for training, 200 for testing, none for validation
 
-#### Preprocessing / Clean up
+#### Preprocessing & Feature Engineering
 
 * Describe any manipulations you performed to the data.
 
@@ -41,16 +35,7 @@ Show a few visualization of the data and say a few words about what you see.
     * Describe the different models you tried and why.
   * Loss, Optimizer, other Hyperparameters.
 
-### Training
-
-* Describe the training:
-  * How you trained: software and hardware.
-  * How did training take.
-  * Training curves (loss vs epoch for test/train).
-  * How did you decide to stop training.
-  * Any difficulties? How did you resolve them?
-
-### Performance Comparison
+### Performance
 
 * Clearly define the key performance metric(s).
 * Show/compare results in one table.
