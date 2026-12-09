@@ -4,7 +4,7 @@ This repository applies an XGBoost classifier to predict forest cover types from
 
 ## Overview
 
-The XGBoost classifier in this repository reached 80.49% validation accuracy, 0.8072 local test accuracy, and a Kaggle public leaderboard score of 0.68002, compared to 0.6991 for a Logistic Regression baseline and 1.00000 on the Kaggle leaderboard. The competition task is to predict the main tree cover type (7 classes) for 30 by 30 meter plots of land in the Roosevelt National Forest in northern Colorado using map measurements such as elevation, slope, compass aspect, soil type, wilderness area, and distances to water, roads, and fire points. The problem is formulated as a 7-class tabular classification task. Before training, empty soil columns are dropped, horizontal and vertical water distances are combined into a single straight-line distance, and compass aspect angles are converted into sine and cosine components.
+The XGBoost classifier in this repository reached 80.49% validation accuracy, 80.72% local test accuracy, and a Kaggle public leaderboard score of 68.00% (0.68002), compared to 71.13% validation accuracy and 69.91% local test accuracy for a Logistic Regression baseline. The competition task is to predict the main tree cover type (7 classes) for 30 by 30 meter plots of land in the Roosevelt National Forest in northern Colorado using map measurements such as elevation, slope, compass aspect, soil type, wilderness area, and distances to water, roads, and fire points. The problem is formulated as a 7-class tabular classification task. Before training, empty soil columns are dropped, horizontal and vertical water distances are combined into a single straight-line distance, and compass aspect angles are converted into sine and cosine components.
 
 ## Summary of Work Done
 
@@ -45,7 +45,7 @@ To inspect the binary categorical features, the percentage of rows in each `Cove
 
 ### Problem Formulation
 
-The input to each model is a matrix of 53 cleaned numerical and binary features. The output is a predicted class label from 0 to 6 (mapped back to 1–7 for Kaggle submission).
+The input to each model is a matrix of 54 cleaned numerical and binary features. The output is a predicted class label from 0 to 6 (mapped back to 1–7 for Kaggle submission).
 
 Two models were trained:
 
@@ -60,9 +60,8 @@ The competition evaluation metric is multi-class classification accuracy, define
 
 | Model | Features | Validation Accuracy | Local Test Accuracy | Kaggle Public Score |
 | :--- | :--- | :--- | :--- | :--- |
-| Logistic Regression (Baseline) | 53 engineered features (scaled) | 0.7113 | 0.6991 | — |
-| XGBoost (`max_depth=6`, `n_estimators=100`) | 53 engineered features | 80.49% | 0.8049 | 0.8072 |
-| Kaggle Top Leaderboard | — | — | — | 1.00000 |
+| Logistic Regression (Baseline) | 54 engineered features (scaled) | 71.13% | 69.91% | — |
+| XGBoost (`max_depth=6`, `n_estimators=100`) | 54 engineered features | 80.49% | 80.72% | 68.00% (0.68002) |
 
 ![Validation Confusion Matrix](images/confusion_matrix.png)
 
@@ -70,7 +69,8 @@ The confusion matrix on the validation set shows strong diagonal accuracy across
 
 ### Conclusions
 
-- XGBoost with default settings achieved 80.49% validation accuracy and substantially outperformed the Logistic Regression baseline.
+- XGBoost with default settings achieved 80.49% validation accuracy and 80.72% local test accuracy, outperforming the Logistic Regression baseline (71.13% validation, 69.91% local test).
+- The drop from 80.72% local test accuracy to 68.00% on the Kaggle public leaderboard reflects a class distribution shift: `train.csv` has balanced classes, while Kaggle's `test.csv` is heavily weighted toward Classes 1 and 2, which the confusion matrix shows are the two classes the model confuses most often.
 - `Elevation` is the most informative single feature for separating forest cover types, while raw hillshade indices provide weak standalone separation.
 - Combining horizontal and vertical hydrology distances and converting compass aspect into sine and cosine components prepares geometric variables for tree splits.
 
@@ -89,7 +89,7 @@ The confusion matrix on the validation set shows strong diagonal accuracy across
 - `ForestCoverModeling.ipynb`: Main notebook that runs all steps from top to bottom (data loading, feature table, visualizations, cleaning, baseline model, XGBoost evaluation, full-train retraining, and `submission.csv` generation).
 - `images/`: Saved PNG plots embedded in `README.md`.
 - `requirements.txt`: Required Python packages.
-- `.gitignore`: Excludes `data/` so raw CSV files are kept out of GitHub.
+- `.gitignore`: Excludes `data/` and `submission.csv` so raw CSV files are kept out of GitHub.
 
 ### Software Setup
 
@@ -97,26 +97,3 @@ Install Python 3.8+ and the required packages (including `xgboost`, `scikit-lear
 
 ```bash
 pip install -r requirements.txt
-```
-
-### Data
-
-Raw data files are excluded from this repository. Download them from the [Kaggle competition page](https://www.kaggle.com/competitions/forest-cover-type-prediction) or with the Kaggle CLI:
-
-```bash
-kaggle competitions download forest-cover-type-prediction -p data --unzip
-```
-
-Place `train.csv` and `test.csv` inside the `data/` directory.
-
-### Running the Code
-
-1. Open `ForestCoverModeling.ipynb` in Jupyter Notebook or VS Code.
-2. Run all cells in order from top to bottom.
-3. The notebook saves the README figures to `images/`, prints validation and local test accuracy for both models, retrains XGBoost on all of `train.csv`, and writes Kaggle predictions to `submission.csv`.
-
-## Citations
-
-- Kaggle Competition: [Forest Cover Type Prediction](https://www.kaggle.com/competitions/forest-cover-type-prediction).
-- Blackard, Jock A., and Denis J. Dean. "Comparative accuracies of artificial neural networks and discriminant analysis in predicting forest cover types from cartographic variables." *Computers and Electronics in Agriculture* 24.3 (1999): 131–151.
-- Chen, Tianqi, and Carlos Guestrin. "XGBoost: A scalable tree boosting system." *Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*. 2016.
