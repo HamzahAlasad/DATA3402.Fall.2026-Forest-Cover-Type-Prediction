@@ -97,3 +97,26 @@ Install Python 3.8+ and the required packages (including `xgboost`, `scikit-lear
 
 ```bash
 pip install -r requirements.txt
+```
+
+### Data
+
+Raw data files are excluded from this repository. Download them from the [Kaggle competition page](https://www.kaggle.com/competitions/forest-cover-type-prediction) or with the Kaggle CLI:
+
+```bash
+kaggle competitions download forest-cover-type-prediction -p data --unzip
+```
+
+Place `train.csv` and `test.csv` inside the `data/` directory.
+
+### Running the Code
+
+1. Open `ForestCoverModeling.ipynb` in Jupyter Notebook or VS Code.
+2. Run all cells in order from top to bottom.
+3. The notebook saves the README figures to `images/`, prints validation and local test accuracy for both models, retrains XGBoost on all of `train.csv`, and writes Kaggle predictions to `submission.csv`.
+
+## Citations
+
+- Kaggle Competition: [Forest Cover Type Prediction](https://www.kaggle.com/competitions/forest-cover-type-prediction).
+- Blackard, Jock A., and Denis J. Dean. "Comparative accuracies of artificial neural networks and discriminant analysis in predicting forest cover types from cartographic variables." *Computers and Electronics in Agriculture* 24.3 (1999): 131–151.
+- Chen, Tianqi, and Carlos Guestrin. "XGBoost: A scalable tree boosting system." *Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*. 2016.
